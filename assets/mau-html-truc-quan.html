@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Tiêu đề Minh hoạ] — Basancorp Explain</title>
+  <style>
+    :root {
+      --bg-deep: #071430;
+      --bg-mid: #0d2b6b;
+      --panel-glass: rgba(11, 35, 84, 0.72);
+      --panel-border: rgba(125, 195, 255, 0.28);
+      --card-white: #f8fbff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent-amber: #fbbf24;
+      --accent-sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.35), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(251, 146, 60, 0.28), transparent 34%),
+        linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #061229 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+
+    /* Header */
+    .hero { text-align: center; margin-bottom: 22px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(15, 48, 108, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+    h1 .hl { color: var(--accent-amber); }
+    .subtitle { max-width: 720px; margin: 0 auto; color: #cbd5e1; font-size: 0.98rem; }
+
+    /* Glass Section Container */
+    .glass-box {
+      background: var(--panel-glass);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(2, 8, 23, 0.45);
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .box-badge {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, 0.4);
+    }
+    .box-desc { color: #dbeafe; font-size: 0.9rem; }
+
+    /* 5-Step Pastel Grid */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .step-card {
+      border-radius: 14px;
+      padding: 14px 12px;
+      color: var(--text-dark);
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .step-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+    .step-card.active { border-color: var(--accent-amber); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35); }
+    .bg-blue { background: linear-gradient(180deg, #eaf4ff, #d6e9ff); }
+    .bg-purple { background: linear-gradient(180deg, #f3ecff, #e4d7ff); }
+    .bg-amber { background: linear-gradient(180deg, #fff5dc, #fde7b2); }
+    .bg-mint { background: linear-gradient(180deg, #e7fbf1, #ccf5e1); }
+    .bg-pink { background: linear-gradient(180deg, #fdebf3, #fad3e6); }
+
+    .step-top { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; text-align: left; }
+    .num-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .step-title { font-weight: 700; font-size: 0.94rem; line-height: 1.2; }
+    .step-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .step-text { font-size: 0.84rem; color: #1e293b; margin: 8px 0 0; }
+
+    .loop-bar {
+      margin-top: 14px;
+      background: #f8fbff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 7px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Spotlight White Card */
+    .spotlight {
+      background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 55%, #eef6ff 100%);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 36px rgba(2, 8, 23, 0.38);
+    }
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 760px) { .spotlight-grid { grid-template-columns: 1fr; } }
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .mini {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+    .mini h4 { margin: 0 0 6px; font-size: 0.92rem; color: #0f172a; }
+    .tip-bar {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      color: #78350f;
+      font-weight: 500;
+    }
+
+    /* 2-Column Comparison & Usage Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .info-card {
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: var(--text-dark);
+      box-shadow: 0 10px 26px rgba(2, 8, 23, 0.3);
+    }
+    .card-red { background: linear-gradient(135deg, #fff5f5, #ffe4e6); }
+    .card-green { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+    .card-light { background: linear-gradient(135deg, #f8fafc, #e2e8f0); }
+    .info-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .icon-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; flex-shrink: 0;
+    }
+    .info-card h3 { margin: 0; font-size: 1rem; }
+    .info-card ul { margin: 0; padding-left: 18px; font-size: 0.88rem; color: #1e293b; }
+    .info-card li { margin-bottom: 5px; }
+    .info-card p { margin: 0; font-size: 0.88rem; color: #1e293b; }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    .footer-bar strong { color: var(--accent-amber); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="pill">Basancorp Explain · Minh hoạ Trực quan</span>
+      <h1>[Tiêu đề Chính] <span class="hl">([Cụm Nhấn mạnh])</span></h1>
+      <p class="subtitle">[1 câu tóm tắt cốt lõi giải quyết nỗi đau thật của người dùng.]</p>
+    </header>
+
+    <section class="glass-box">
+      <div class="box-head">
+        <span class="box-badge">[TÊN QUY TRÌNH / KIẾN TRÚC]</span>
+        <span class="box-desc">[1 câu mô tả quy trình lặp lại hoặc cấu trúc luồng dữ liệu.]</span>
+      </div>
+      <div class="steps-row">
+        <div class="step-card bg-blue active">
+          <div class="step-top">
+            <span class="num-dot" style="background:#2563eb">1</span>
+            <div><div class="step-title">[Bước 1]</div><div class="step-sub">[Sub]</div></div>
+          </div>
+          <p class="step-text">[Mô tả ngắn 1 dòng]</p>
+        </div>
+        <div class="step-card bg-purple">
+          <div class="step-top">
+            <span class="num-dot" style="background:#7c3aed">2</span>
+            <div><div class="step-title">[Bước 2]</div><div class="step-sub">[Sub]</div></div>
+          </div>
+          <p class="step-text">[Mô tả ngắn 1 dòng]</p>
+        </div>
+        <div class="step-card bg-amber">
+          <div class="step-top">
+            <span class="num-dot" style="background:#d97706">3</span>
+            <div><div class="step-title">[Bước 3]</div><div class="step-sub">[Sub]</div></div>
+          </div>
+          <p class="step-text">[Mô tả ngắn 1 dòng]</p>
+        </div>
+      </div>
+      <div class="loop-bar">[Ghi chú vòng lặp cải tiến / cơ chế quay lui]</div>
+    </section>
+
+    <section class="two-col">
+      <div class="info-card card-red">
+        <div class="info-head">
+          <span class="icon-circle" style="background:#ef4444">✕</span>
+          <h3>[Cách làm cũ / Vấn đề]</h3>
+        </div>
+        <ul><li>[Điểm yếu 1]</li><li>[Điểm yếu 2]</li></ul>
+      </div>
+      <div class="info-card card-green">
+        <div class="info-head">
+          <span class="icon-circle" style="background:#10b981">✓</span>
+          <h3>[Cách làm mới / Giải pháp]</h3>
+        </div>
+        <ul><li>[Ưu điểm 1]</li><li>[Ưu điểm 2]</li></ul>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <div><strong>Tóm lại:</strong> [1 câu đúc kết sắc gọn giá trị thực tế]</div>
+      <div>Tạo bằng kỹ năng basancorp-explain · Mr Dương - Basancorp</div>
+    </footer>
+  </div>
+</body>
+</html>

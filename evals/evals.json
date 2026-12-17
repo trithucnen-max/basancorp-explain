@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "author": "Mr Dương - Basancorp",
+  "cases": [
+    {
+      "id": "EXP-01-clean-diff-and-prose",
+      "text": "Hàm lưu kiểm tra bộ nhớ đệm trước khi ghi xuống đĩa:\n\n```diff\n on(save)\n-  write content\n+  if unchanged: return cached\n+  write content\n```\n",
+      "must_pass": true
+    },
+    {
+      "id": "EXP-02-clean-mermaid",
+      "text": "Luồng xử lý yêu cầu đi qua 3 bước:\n\n```mermaid\nsequenceDiagram\n    User->>UI: gửi lệnh\n    UI-->>User: trả kết quả\n```\n",
+      "must_pass": true
+    },
+    {
+      "id": "EXP-03-missing-visual-block",
+      "text": "Hệ thống xử lý bằng cách nhận yêu cầu từ người dùng rồi kiểm tra dữ liệu và lưu xuống cơ sở dữ liệu.",
+      "expect_rules": ["NO_VISUAL_BLOCK"],
+      "must_pass": false
+    },
+    {
+      "id": "EXP-04-chatbot-preamble",
+      "text": "Chắc chắn rồi! Dưới đây là giải thích chi tiết về luồng chạy:\n\n```text\nmain() -> run()\n```\n",
+      "expect_rules": ["AI_PREAMBLE"],
+      "must_pass": false
+    },
+    {
+      "id": "EXP-05-tone-mix-rejected",
+      "text": "Chuẩn hóa dữ liệu trước khi tối ưu hoá truy vấn:\n\n```sql\nSELECT 1;\n```\n",
+      "expect_rules": ["TONE_MIX"],
+      "must_pass": false
+    }
+  ]
+}
