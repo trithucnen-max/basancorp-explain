@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Bài học Vui] — Playful Quiz &amp; Storyboard</title>
+  <style>
+    :root {
+      --bg: #fffbeb;
+      --card: #ffffff;
+      --border: #fde68a;
+      --text: #1e293b;
+      --accent: #f97316;
+      --sky: #0ea5e9;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    .star-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 2px solid var(--border);
+      padding: 6px 16px; border-radius: 999px; font-weight: 800; color: #b45309;
+    }
+    h1 { font-size: 1.75rem; margin: 12px 0 6px; color: #9a3412; }
+    .sub { font-size: 1.02rem; color: #475569; margin: 0; }
+
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .flip {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.14);
+      transition: transform 0.15s;
+    }
+    .flip:hover { transform: translateY(-2px); }
+    .emoji { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+    .flip h3 { margin: 0 0 6px; font-size: 1.08rem; color: #0369a1; }
+    .flip p { margin: 0; font-size: 0.95rem; }
+
+    .quiz-box {
+      background: var(--card);
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.12);
+    }
+    .quiz-box h2 { margin: 0 0 12px; font-size: 1.2rem; color: #0369a1; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left;
+      background: #f0f9ff; border: 2px solid #bae6fd;
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+      font-size: 0.98rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .opt-btn.correct { background: #d1fae5; border-color: var(--ok); color: #065f46; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--err); color: #991b1b; }
+    .feedback { margin-top: 10px; font-weight: 700; font-size: 0.98rem; }
+    footer { text-align: center; margin-top: 20px; font-size: 0.82rem; color: #78350f; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="star-bar">⭐ Điểm khám phá: <span id="score">0</span> / 2</div>
+      <h1>[Tên Bài học Thú vị cho Học sinh / Trẻ em]</h1>
+      <p class="sub">[1 câu dẫn truyện gần gũi, dễ hiểu như kể chuyện!]</p>
+    </header>
+
+    <section class="story-grid" id="cards"></section>
+    <section class="quiz-box" id="quiz"></section>
+
+    <footer>basancorp-explain · Giáo dục &amp; Trẻ em · Mr Dương - Basancorp</footer>
+  </div>
+
+  <script>
+    const CARDS = [
+      { icon: "🌱", front: "Thẻ 1: [Từ khoá dễ nhớ]", back: "[Giải thích bằng 1 hình ảnh quen thuộc hàng ngày]" },
+      { icon: "🔍", front: "Thẻ 2: [Ví dụ vui]", back: "[Kịch bản ngắn 1 - 2 câu giúp ghi nhớ ngay]" },
+      { icon: "🎯", front: "Thẻ 3: [Mẹo nhớ nhanh]", back: "[Quy tắc 1 dòng dễ thuộc]" }
+    ];
+    const QUIZ = {
+      q: "Thử tài nhanh: [Câu hỏi trắc nghiệm ngắn gắn với ví dụ vừa xem]?",
+      options: ["A. [Đáp án chưa đúng]", "B. [Đáp án đúng]", "C. [Đáp án chưa đúng]"],
+      answer: 1,
+      explain: "Chính xác! [1 câu khen và giải thích ngắn vì sao B đúng]."
+    };
+    let flipped = new Set(), answered = null, stars = 0;
+
+    function render() {
+      document.getElementById("score").textContent = stars;
+      document.getElementById("cards").innerHTML = CARDS.map((c, i) => {
+        const isOpen = flipped.has(i);
+        return `<div class="flip" onclick="flipCard(${i})">
+          <span class="emoji">${c.icon}</span>
+          <h3>${c.front}</h3>
+          <p>${isOpen ? c.back : "Bấm vào thẻ để lật xem bí mật!"}</p>
+        </div>`;
+      }).join("");
+
+      document.getElementById("quiz").innerHTML = `
+        <h2>${QUIZ.q}</h2>
+        ${QUIZ.options.map((o, i) => {
+          let cls = "opt-btn";
+          if (answered !== null) {
+            if (i === QUIZ.answer) cls += " correct";
+            else if (i === answered) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickAns(${i})">${o}</button>`;
+        }).join("")}
+        ${answered !== null ? `<div class="feedback">${answered === QUIZ.answer ? "🎉 " + QUIZ.explain : "💡 Gợi ý: Thử chọn lại đáp án khác nhé!"}</div>` : ""}`;
+    }
+
+    window.flipCard = i => {
+      if (!flipped.has(i)) { flipped.add(i); if (flipped.size === CARDS.length) stars = Math.min(2, stars + 1); }
+      else flipped.delete(i);
+      render();
+    };
+    window.pickAns = i => {
+      if (i === QUIZ.answer && answered !== QUIZ.answer) stars = Math.min(2, stars + 1);
+      answered = i;
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # basancorp-explain — Kỹ Năng Giải Thích Trực Quan & Tóm Tắt Thay Đổi Mã Nguồn
 
-> **Tác giả:** Mr Dương - Basancorp · **Phiên bản:** `1.0.0` · **Giấy phép:** MIT License
+> **Tác giả:** Mr Dương - Basancorp · **Phiên bản:** `1.1.0` · **Giấy phép:** MIT License
 
 **`basancorp-explain`** chuyển hoá hai kỹ năng cốt lõi **`show-me`** và **`visual-pr`** từ thư viện mở `humanlayer/skills` sang tiếng Việt chuẩn mực (`viet-tu-nhien`), giúp AI Agent giải thích hệ thống, luồng code và bản vá thay đổi một cách gọn gàng, trực quan và không có mùi văn mẫu chatbot.
 
@@ -15,7 +15,11 @@ basancorp-explain/
 ├── CHANGELOG.md                                       # Lịch sử phiên bản
 ├── LICENSE                                            # Giấy phép MIT (Mr Dương - Basancorp)
 ├── assets/
-│   └── mau-html-truc-quan.html                        # Mẫu trang HTML minh hoạ responsive (desktop + mobile)
+│   ├── mau-html-truc-quan.html                        # 1. Infographic Card (Chủ doanh nghiệp / Lãnh đạo)
+│   ├── mau-ky-thuat.html                              # 2. Architecture Blueprint (Kỹ thuật / IT / CTO)
+│   ├── mau-nguoi-moi.html                             # 3. Friendly Stepper (Khách hàng mới / B2C)
+│   ├── mau-sales-slide.html                           # 4. Interactive Deck (Sales / Đào tạo nội bộ)
+│   └── mau-giao-duc-tre-em.html                       # 5. Playful Quiz & Storyboard (Giáo dục / Trẻ em)
 ├── evals/
 │   └── evals.json                                     # Bộ kiểm thử hồi quy tự động
 ├── references/

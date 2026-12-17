@@ -1,14 +1,14 @@
 ---
 name: basancorp-explain
 description: >-
-  Kỹ năng giải thích trực quan và tóm tắt thay đổi mã nguồn của Mr Dương - Basancorp (v1.0.0),
+  Kỹ năng giải thích trực quan và tóm tắt thay đổi mã nguồn của Mr Dương - Basancorp (v1.1.0),
   chuyển hoá từ show-me và visual-pr (humanlayer/skills) kết hợp giọng văn viet-tu-nhien.
   Giúp người đọc hiểu nhanh logic, luồng chạy, cấu trúc tệp, diff, sơ đồ Mermaid hoặc HTML
   trực quan bằng hình khối súc tích, không lan man và không mùi AI.
 when_to_use: >-
   Khi cần giải thích nhanh một đoạn code, luồng xử lý, kiến trúc hệ thống, lỗi đang gặp,
   so sánh trước-sau (diff), hoặc viết mô tả Pull Request trực quan dễ duyệt.
-version: "1.0.0"
+version: "1.1.0"
 author: "Mr Dương - Basancorp"
 license: MIT
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
@@ -21,7 +21,7 @@ tags:
   - viet-tu-nhien
   - basancorp
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Mr Dương - Basancorp"
   organization: "Basancorp"
   repository: "https://github.com/trithucnen-max/basancorp-explain"
@@ -29,7 +29,7 @@ metadata:
 
 # Giải Thích Trực Quan (`basancorp-explain`)
 
-> **Tác giả:** Mr Dương - Basancorp · **Phiên bản:** `1.0.0` · **Giấy phép:** MIT License
+> **Tác giả:** Mr Dương - Basancorp · **Phiên bản:** `1.1.0` · **Giấy phép:** MIT License
 
 Chuyển hoá tinh hoa từ `show-me` và `visual-pr` của `humanlayer/skills` sang tiếng Việt chuẩn mực (`viet-tu-nhien`), giúp giải thích mọi vấn đề kỹ thuật hoặc nghiệp vụ bằng **góc nhìn nhỏ nhất làm rõ điểm cốt lõi**: bỏ rào đón, giảm chữ thừa, dùng đúng sơ đồ và khối mã để người đọc nắm ý trong vài giây.
 
@@ -74,7 +74,12 @@ Nạp tài liệu tham chiếu tương ứng khi cần chi tiết mẫu biểu:
 4. **Cây thư mục nông (`text`):** Nêu trách nhiệm từng thư mục hoặc phạm vi tái cấu trúc.
 5. **Sơ đồ Mermaid (`sequenceDiagram` / `flowchart`):** Khi cần thấy tương tác giữa nhiều thành phần hoặc luồng dữ liệu.
 6. **Khối `diff` có chủ đích (hoặc toàn bộ khối mới):** Dùng `diff` khi khung cũ đã có sẵn (đổi component, đổi bố cục tệp, đổi call tree, đổi luồng trạng thái).
-7. **Tệp HTML tập trung (`assets/mau-html-truc-quan.html`):** Khi giao diện, bảng so sánh trạng thái hoặc sơ đồ quá dày đặc cho Mermaid. Khởi tạo từ mẫu [mau-html-truc-quan.html](./assets/mau-html-truc-quan.html) và mở cho người dùng xem.
+7. **Tệp HTML tập trung theo 5 Đối tượng Xem (`assets/`):** Khi cần trình bày trực quan hoặc so sánh nhiều chiều, chọn đúng mẫu HTML tương tác khớp với đối tượng đã chốt ở Bước 0 (chạy offline 100%, 0 thư viện ngoài):
+   * **Chủ doanh nghiệp / Lãnh đạo:** *Infographic Card* ([mau-html-truc-quan.html](./assets/mau-html-truc-quan.html)), nền xanh đậm sang trọng, số liệu và kết luận ngay đầu.
+   * **Kỹ thuật / IT / CTO:** *Architecture Blueprint* ([mau-ky-thuat.html](./assets/mau-ky-thuat.html)), nền tối IDE, tab chuyển Call Tree / Module / Diff.
+   * **Khách hàng mới / B2C:** *Friendly Stepper* ([mau-nguoi-moi.html](./assets/mau-nguoi-moi.html)), nền sáng dịu mắt, ẩn thuật ngữ, bấm từng bước có ví dụ đời thường.
+   * **Sales / Đào tạo nội bộ:** *Interactive Deck* ([mau-sales-slide.html](./assets/mau-sales-slide.html)), slide lật trang (`←/→`) kèm thẻ hỏi-đáp xử lý từ chối.
+   * **Giáo dục / Trẻ em:** *Playful Quiz & Storyboard* ([mau-giao-duc-tre-em.html](./assets/mau-giao-duc-tre-em.html)), màu tươi sáng, chữ to, thẻ lật ghi nhớ và câu hỏi trắc nghiệm tính sao.
 
 ---
 
@@ -103,6 +108,6 @@ Bộ kiểm thử chuẩn được định nghĩa tại [evals/evals.json](./eva
 
 * Tên Skill: `basancorp-explain`
 * Tác giả: Mr Dương - Basancorp
-* Phiên bản: `1.0.0`
+* Phiên bản: `1.1.0`
 * Nguồn tham chiếu: `humanlayer/skills` (`show-me`, `visual-pr`) + `viet-tu-nhien`
 * Giấy phép: MIT License

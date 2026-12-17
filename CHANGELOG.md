@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 17/12/2026
+
+### Bổ sung 5 Phong cách Minh hoạ HTML Tương tác theo Đối tượng
+* **Tách bộ 5 mẫu HTML tương tác (0 thư viện ngoài) trong `assets/`:**
+  1. `assets/mau-html-truc-quan.html`: *Infographic Card* cho **Chủ doanh nghiệp / Lãnh đạo**.
+  2. `assets/mau-ky-thuat.html`: *Architecture Blueprint* cho **Kỹ thuật / IT / CTO** (tab chuyển Call Tree / Module / Diff).
+  3. `assets/mau-nguoi-moi.html`: *Friendly Stepper* cho **Khách hàng mới / B2C** (nền sáng dịu mắt, bấm từng bước + FAQ).
+  4. `assets/mau-sales-slide.html`: *Interactive Deck* cho **Sales / Đào tạo nội bộ** (slide lật trang `←/→` + thẻ xử lý từ chối).
+  5. `assets/mau-giao-duc-tre-em.html`: *Playful Quiz & Storyboard* cho **Giáo dục / Trẻ em** (thẻ lật ghi nhớ + trắc nghiệm tính sao).
+* Cập nhật bảng định tuyến chọn mẫu trong `SKILL.md` và `references/01-ma-tran-7-giai-phap-truc-quan.md`.
+
 ## [1.0.0] - 17/12/2026
 
 ### Tác giả

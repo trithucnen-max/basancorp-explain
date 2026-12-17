@@ -106,8 +106,11 @@ Dùng `diff` khi khung nền đã có sẵn và điểm cần nhấn mạnh là 
 
 *(Ngược lại, nếu phần lớn đoạn mã là viết mới hoàn toàn hoặc `diff` làm rối thứ tự sở hữu, hãy hiện trọn khối mã mới sạch sẽ).*
 
-## 7. Tệp HTML Tập trung (`assets/mau-html-truc-quan.html`)
-Khi phải giải thích một bố cục UI phức tạp, bảng so sánh trạng thái nhiều chiều, hoặc luồng kiến trúc quá dày cho Mermaid:
-* Sao chép và tuỳ biến từ [../assets/mau-html-truc-quan.html](../assets/mau-html-truc-quan.html).
-* Giữ đúng bảng màu, chữ và nhãn thực tế của sản phẩm; hỗ trợ cả màn hình máy tính và điện thoại.
-* Mở trực tiếp cho người dùng xem (hoặc lưu thành tệp HTML trong thư mục kết quả).
+## 7. Tệp HTML Tập trung theo 5 Đối tượng Xem (`assets/`)
+Khi phải giải thích một bố cục UI phức tạp, quy trình đa chiều hoặc trình bày cho đối tượng cụ thể, hãy chọn đúng 1 trong 5 mẫu tương tác (chạy offline 100%, không phụ thuộc thư viện ngoài):
+* **Chủ doanh nghiệp / Lãnh đạo:** [mau-html-truc-quan.html](../assets/mau-html-truc-quan.html) (*Infographic Card* — nền xanh đậm, thẻ pastel bấm chuyển bước, kết luận ngay đầu).
+* **Kỹ thuật / IT / CTO:** [mau-ky-thuat.html](../assets/mau-ky-thuat.html) (*Architecture Blueprint* — nền tối IDE, tab chuyển Call Tree / Module / Diff).
+* **Khách hàng mới / B2C:** [mau-nguoi-moi.html](../assets/mau-nguoi-moi.html) (*Friendly Stepper* — nền sáng dịu mắt, bấm từng bước + ví dụ đời thường + FAQ).
+* **Sales / Đào tạo nội bộ:** [mau-sales-slide.html](../assets/mau-sales-slide.html) (*Interactive Deck* — slide trình chiếu phím `←/→`, thẻ lật xử lý từ chối).
+* **Giáo dục / Trẻ em:** [mau-giao-duc-tre-em.html](../assets/mau-giao-duc-tre-em.html) (*Playful Quiz & Storyboard* — thẻ lật ghi nhớ, câu hỏi trắc nghiệm vui và điểm sao).
+* Sau khi điền dữ liệu thật của dự án, mở trực tiếp tệp HTML cho người dùng xem.

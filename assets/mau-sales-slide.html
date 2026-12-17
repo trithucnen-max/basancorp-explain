@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Tên Chủ đề] — Interactive Sales &amp; Training Deck</title>
+  <style>
+    :root {
+      --bg: #111827;
+      --slide: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck { width: 100%; max-width: 920px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.85rem; color: #94a3b8; }
+    .slide {
+      background: var(--slide);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 28px;
+      min-height: 360px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kicker { color: var(--accent); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .slide h1 { margin: 8px 0 12px; font-size: 1.65rem; }
+    .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .point { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 0.92rem; }
+    .flip-card {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .btn {
+      background: #1e293b; color: #fff; border: 1px solid #334155;
+      padding: 9px 18px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .btn:hover { background: var(--accent); border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="topbar">
+      <span>Basancorp Explain · Interactive Deck (Dùng phím ← / →)</span>
+      <span id="counter">Slide 1 / 3</span>
+    </div>
+    <article class="slide" id="slide"></article>
+    <div class="controls">
+      <button class="btn" onclick="move(-1)">← Trang trước</button>
+      <button class="btn" onclick="move(1)">Trang tiếp →</button>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        kicker: "Slide 1 · Vấn đề & Cơ hội",
+        title: "[Nỗi đau lớn nhất khách hàng đang gặp]",
+        cards: ["[Thực trạng 1: Khách hàng mất tiền/thời gian ở đâu?]", "[Thực trạng 2: Cách cũ không giải quyết được gì?]"],
+        qaQ: "Bấm để xem câu trả lời mẫu khi khách hỏi: 'Bên anh khác gì đối thủ?'",
+        qaA: "[Điểm khác biệt đo đếm được duy nhất của sản phẩm]"
+      },
+      {
+        kicker: "Slide 2 · Cơ chế Giải quyết",
+        title: "[Sản phẩm xử lý vấn đề trong 3 bước]",
+        cards: ["1. [Đầu vào đơn giản]", "2. [Xử lý tự động/chuẩn hoá]", "3. [Kết quả nhìn thấy ngay]"],
+        qaQ: "Bấm để xem câu trả lời mẫu khi khách chê đắt:",
+        qaA: "[So sánh chi phí sản phẩm với chi phí mất khách / làm thủ công hiện tại]"
+      },
+      {
+        kicker: "Slide 3 · Chốt Hành động",
+        title: "[Cam kết Rủi ro thấp & Bước tiếp theo]",
+        cards: ["[Dùng thử / Kiểm chứng thực tế]", "[Chính sách bảo hành / hỗ trợ rõ ràng]"],
+        qaQ: "Bấm để xem câu chốt hẹn hành động:",
+        qaA: "[1 lời mời cụ thể: cài thử 14 ngày / hẹn lịch 15 phút]"
+      }
+    ];
+    let cur = 0, flipped = false;
+    function render() {
+      const s = SLIDES[cur];
+      document.getElementById("counter").textContent = `Slide ${cur + 1} / ${SLIDES.length}`;
+      document.getElementById("slide").innerHTML = `
+        <div>
+          <div class="kicker">${s.kicker}</div>
+          <h1>${s.title}</h1>
+          <div class="points">${s.cards.map(c => `<div class="point">${c}</div>`).join("")}</div>
+        </div>
+        <div class="flip-card" onclick="toggleQA()">
+          <strong>${flipped ? "Gợi ý trả lời:" : "Xử lý tình huống:"}</strong> ${flipped ? s.qaA : s.qaQ}
+        </div>`;
+    }
+    window.move = d => { cur = (cur + d + SLIDES.length) % SLIDES.length; flipped = false; render(); };
+    window.toggleQA = () => { flipped = !flipped; render(); };
+    window.addEventListener("keydown", e => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
+    render();
+  </script>
+</body>
+</html>
